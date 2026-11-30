@@ -16,7 +16,7 @@ catalog:
   # React
   react: ^19.2.8
   react-dom: ^19.2.8
-  '@types/react': ^19.2.18
+  '@types/react': ^19.3.3
   '@types/react-dom': ^19.2.5
 
   # TypeScript & 빌드
