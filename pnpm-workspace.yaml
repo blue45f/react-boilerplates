@@ -83,11 +83,11 @@ catalog:
   msw: ^2.14.6
 
   # Storybook
-  storybook: ^10.6.0
+  storybook: ^10.6.9
   '@storybook/react': ^10.6.0
-  '@storybook/react-vite': ^10.6.0
-  '@storybook/addon-a11y': ^10.6.0
-  '@storybook/addon-themes': ^10.6.0
+  '@storybook/react-vite': ^10.6.9
+  '@storybook/addon-a11y': ^10.6.9
+  '@storybook/addon-themes': ^10.6.9
 
 allowBuilds:
   core-js: false
