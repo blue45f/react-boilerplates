@@ -108,15 +108,24 @@ jobs:
               `Latest CodeRabbit review: state=${state} id=${latest.id} commit=${latest.commit_id} at=${latest.submitted_at}`
             );
 
-            // CodeRabbit (profile: chill, request_changes_workflow: false) posts
-            // COMMENTED reviews, never APPROVED. The gate therefore requires that
-            // CodeRabbit reviewed and did NOT request changes, AND that every
-            // CodeRabbit review thread is resolved — the same guarantee that
-            // branch protection's required_conversation_resolution enforces on
-            // the merge button, surfaced here as a status check.
+            // Require a formal approval on this exact PR head, then preserve
+            // the existing requirement that every CodeRabbit thread is resolved.
+            if (latest.commit_id !== headSha) {
+              core.setFailed(
+                "CodeRabbit has not approved the latest PR commit. Wait for a review on the current head SHA."
+              );
+              return;
+            }
             if (state === "CHANGES_REQUESTED") {
               core.setFailed(
                 "CodeRabbit requested changes. Address the review comments and push a new commit — CodeRabbit will re-review and the gate will flip back to green."
+              );
+              return;
+            }
+
+            if (state !== "APPROVED") {
+              core.setFailed(
+                `Latest CodeRabbit review is ${state}, not APPROVED. Get a formal approval on the current head commit.`
               );
               return;
             }
