@@ -18,9 +18,7 @@ reviews:
     ignore_title_keywords:
       - WIP
       - '[skip review]'
-    ignore_usernames:
-      - dependabot[bot]
-      - renovate[bot]
+    ignore_usernames: []
   path_filters:
     - '!**/node_modules/**'
     - '!**/dist/**'
