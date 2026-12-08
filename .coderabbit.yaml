@@ -4,7 +4,7 @@ early_access: false
 
 reviews:
   profile: chill
-  request_changes_workflow: false
+  request_changes_workflow: true
   high_level_summary: true
   review_status: true
   review_details: true
@@ -18,9 +18,7 @@ reviews:
     ignore_title_keywords:
       - WIP
       - '[skip review]'
-    ignore_usernames:
-      - dependabot[bot]
-      - renovate[bot]
+    ignore_usernames: []
   path_filters:
     - '!**/node_modules/**'
     - '!**/dist/**'
