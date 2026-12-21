@@ -39,10 +39,10 @@ jobs:
       - name: Create Release PR (or Publish if NPM_TOKEN set)
         uses: changesets/action@v2
         with:
-          version: pnpm changeset:version
-          publish: ${{ secrets.NPM_TOKEN && 'pnpm changeset:publish' || '' }}
-          commit: 'chore: release packages'
-          title: 'chore: release packages'
+          version-script: pnpm changeset:version
+          publish-script: ${{ secrets.NPM_TOKEN && 'pnpm changeset:publish' || '' }}
+          commit-message: 'chore: release packages'
+          pr-title: 'chore: release packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
