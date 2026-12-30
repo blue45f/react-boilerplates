@@ -78,7 +78,7 @@ docs: API 클라이언트 사용법 문서화
 ```typescript
 // 1. React 및 외부 라이브러리
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 // 2. 내부 모듈 (path alias 사용)
 import Button from '@components/common/Button'
